@@ -1,0 +1,44 @@
+{
+  "contract": "ClipLab is a compact, Figma-inspired dark graphics editor. The first screen prioritizes the editable SVG workspace, with larger Inter-style UI text, monospaced values, blue selection/window accents, semantic clipped geometry colors, a resizable properties inspector, and a collapsed algorithm/viewport dock. The viewport graphic dominates its pane and can open in a live browser window for projection. Desktop target: 1440x1000. Narrow target: 390x844.",
+  "targetViewports": ["1440x1000", "390x844"],
+  "accessibility": {
+    "status": "untested",
+    "reason": "Rendered keyboard, focus, contrast, reduced-motion, and touch-target checks could not be performed because this sandbox could not launch a browser."
+  },
+  "responsive": {
+    "status": "untested",
+    "reason": "Desktop and narrow viewport layouts could not be inspected in a browser; source CSS alone is not rendered evidence."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "untested",
+      "trigger": "Initial client application load.",
+      "reason": "Browser rendering was unavailable, so loading feedback could not be inspected."
+    },
+    "empty": {
+      "status": "untested",
+      "trigger": "Clear all drawing objects.",
+      "reason": "The empty drawing state could not be inspected in a browser."
+    },
+    "error": {
+      "status": "untested",
+      "trigger": "Enter invalid window dimensions or attempt an invalid geometry edit.",
+      "reason": "Validation feedback could not be inspected in a browser."
+    },
+    "partial": {
+      "status": "untested",
+      "trigger": "Select a geometry result with no visible clipped area.",
+      "reason": "Partial and rejected clipping feedback could not be inspected in a browser."
+    },
+    "success": {
+      "status": "untested",
+      "trigger": "Complete a line or polygon and inspect the clipped output.",
+      "reason": "Success feedback and undo affordances could not be inspected in a browser."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "ClipLab is a local client-side tool and does not request account, device, or external-service permissions."
+    }
+  },
+  "renderedEvidence": []
+}
