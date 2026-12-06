@@ -63,9 +63,12 @@ button:disabled { opacity: .38; cursor: not-allowed !important; }
 
 .toolbar { min-height: 43px; display: flex; align-items: center; gap: 7px; padding: 5px 8px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); }
 .tool-group { display: flex; align-items: center; gap: 3px; }
-.tool-button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 9px; border: 1px solid transparent; border-radius: 4px; color: #aab4bd; background: transparent; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.tool-button { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 9px; border: 1px solid transparent; border-radius: 4px; color: #aab4bd; background: transparent; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .tool-button:hover { color: #e0e8ec; background: #232a31; }
 .tool-button.is-active { color: #8be1e3; border-color: #35585d; background: #1c3034; }
+.tool-button:hover, .tool-button:focus-visible { z-index: 25; }
+.tool-button::after { content: attr(data-tooltip); position: absolute; top: 50%; left: calc(100% + 8px); z-index: 30; padding: 6px 9px; transform: translate(-3px, -50%); border: 1px solid var(--border); border-radius: 5px; color: var(--text); background: var(--surface-raised); box-shadow: 0 8px 24px rgba(0, 0, 0, .3); font-size: 13px; font-weight: 500; line-height: 1.2; opacity: 0; pointer-events: none; transition: opacity .12s ease, transform .12s ease, visibility .12s ease; visibility: hidden; white-space: nowrap; }
+.tool-button:hover::after, .tool-button:focus-visible::after { transform: translate(0, -50%); opacity: 1; visibility: visible; }
 .tool-hint { color: #82909a; font-size: 13px; padding-left: 4px; }
 .toolbar-spacer { flex: 1; }
 .icon-button { border: 1px solid transparent; background: transparent; color: #99a4ae; width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 4px; cursor: pointer; }
@@ -339,7 +342,6 @@ button:disabled { opacity: .38; cursor: not-allowed !important; }
   .lab-layout { grid-template-columns: minmax(0, 1fr) 300px; }
   .lower-panels { grid-template-columns: minmax(0, 1.1fr) minmax(275px, .9fr); }
   .tool-button { padding: 0 7px; }
-  .tool-button span { font-size: 13px; }
 }
 @media (max-width: 1120px) {
   .lab-layout { grid-template-columns: minmax(0, 1fr); }
@@ -370,8 +372,7 @@ button:disabled { opacity: .38; cursor: not-allowed !important; }
   .lab-layout { padding-top: 8px; gap: 9px; }
   .toolbar { flex-wrap: wrap; gap: 3px; padding: 5px; }
   .tool-group { flex: 1 1 100%; justify-content: space-between; }
-  .tool-button { flex: 1; justify-content: center; padding: 0 4px; }
-  .tool-button span { font-size: 13px; }
+  .tool-button { justify-content: center; padding: 0 4px; }
   .tool-hint { flex: 1; }
   .text-button { margin-left: auto; }
   .workspace-topline { min-height: 51px; padding: 8px 10px; }
@@ -431,8 +432,7 @@ body { background: var(--bg); }
 .tool-rail, .toolbar { min-height: 0; margin: 0; padding: 7px 5px; border: 1px solid #3b3d43; border-radius: 5px; background: #26272b; }
 .tool-rail { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
 .tool-group { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
-.tool-button { min-height: 43px; width: 100%; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 2px; border-radius: 5px; color: #a9abb3; }
-.tool-button span { font-size: 13px; }
+.tool-button { flex: 0 0 auto; min-height: 43px; width: 100%; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 2px; border-radius: 5px; color: #a9abb3; }
 .tool-button.is-active { color: #c9e7ff; border-color: rgba(13,153,255,.55); background: rgba(13,153,255,.15); }
 .tool-button:hover { background: #303237; }
 .toolbar-spacer { flex: 1 1 auto; }
@@ -621,7 +621,7 @@ body { background: var(--bg); }
 
 /* Keep the engineering trace readable while retaining a compact editor hierarchy. */
 .eyebrow { font-size: 13px; letter-spacing: .65px; }
-.tool-button span, .tool-rail > .button, .tool-rail > .text-button { font-size: 13px; }
+.tool-rail > .button, .tool-rail > .text-button { font-size: 13px; }
 .dock-tab, .algorithm-tab { font-size: 13px; }
 .floating-panel-dock { font-size: 13px; }
 .floating-panel-titlebar strong { font-size: 13px; }
@@ -674,7 +674,6 @@ body { background: var(--bg); }
   .editor-layout { grid-template-columns: 46px minmax(0, 1fr); gap: 6px; }
   .tool-rail { padding: 5px 3px; }
   .tool-button { min-height: 39px; }
-  .tool-button span { font-size: 13px; }
   .canvas-column { min-height: 330px; }
   .workspace-topline { padding: 7px 8px; }
   .dock-content { max-height: 56vh; }
@@ -691,7 +690,7 @@ body { font-size: 13px; }
 .scenario-select-wrap select { font-size: 13px; }
 .workspace-title h1, .inspector-title-row h2 { font-size: 15px; }
 .section-heading h3 { font-size: 13px; }
-.tool-button span, .tool-rail > .button, .tool-rail > .text-button { font-size: 13px; }
+.tool-rail > .button, .tool-rail > .text-button { font-size: 13px; }
 .scrub-label { font-size: 13px; }
 .field-unit, .advanced-properties summary, .drag-hint, .object-count, .vertex-count { font-size: 13px; }
 .number-field input { font-size: 13px; }
@@ -777,7 +776,7 @@ body { font-size: 13px; }
 }
 body { font-size: var(--font-body); }
 .scenario-select-wrap select { font-size: var(--font-label); }
-.button, .tool-button, .tool-button span, .tool-rail > .button, .tool-rail > .text-button { font-size: var(--font-control); }
+.button, .tool-button, .tool-rail > .button, .tool-rail > .text-button { font-size: var(--font-control); }
 .eyebrow, .canvas-legend, .canvas-legend > span, .coordinate-readout, .coordinate-readout code { font-size: var(--font-label); }
 .inspector-title-row h2, .section-heading h2,
 .section-heading h3, .panel-heading-row h2 { font-size: var(--font-section-title); }
@@ -797,5 +796,5 @@ body { font-size: var(--font-body); }
 .mapping-dimensions, .mapped-points code { font-size: var(--font-label); }
 .axis-label, .geometry-label, .window-label { font-size: 13px; }
 @media (max-width: 620px) {
-  .scenario-select-wrap select, .tool-button span, .algorithm-tab { font-size: 13px; }
+  .scenario-select-wrap select, .algorithm-tab { font-size: 13px; }
 }

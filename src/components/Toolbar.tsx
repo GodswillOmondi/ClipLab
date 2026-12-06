@@ -40,11 +40,11 @@ export function Toolbar({
             type="button"
             aria-label={`${label} tool`}
             aria-pressed={activeTool === tool}
-            title={`${label} · ${shortcut}`}
+            aria-keyshortcuts={shortcut.toLowerCase()}
+            data-tooltip={`${label} · ${shortcut}`}
             onClick={() => onToolChange(tool)}
           >
             <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
-            <span>{label}</span>
           </button>
         ))}
       </div>
