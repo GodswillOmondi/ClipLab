@@ -1,4 +1,4 @@
-# ClipLab — 2D Clipping & Window–Viewport Demonstrator
+# ClipLab: 2D Clipping & Window–Viewport Demonstrator
 
 ClipLab is a standalone, client-side computer graphics laboratory for exploring rectangular line clipping, polygon clipping and mapping from a world-coordinate window to a screen-coordinate viewport. The canvas shows original geometry beside results calculated by the project's TypeScript algorithms. Inspectors expose the intermediate values used by those algorithms.
 
