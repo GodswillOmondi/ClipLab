@@ -41,4 +41,4 @@ export type Selection =
   | { readonly kind: 'polygon'; readonly id: string }
   | null;
 
-export type DrawingTool = 'select' | 'line' | 'polygon' | 'window' | 'inspect';
+export type DrawingTool = 'select' | 'line' | 'polygon' | 'window';

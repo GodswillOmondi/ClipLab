@@ -1,4 +1,5 @@
-import { ExternalLink, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { ActionMenu } from './ActionMenu';
 import type { CohenSutherlandResult } from '../algorithms/cohenSutherland';
 import type { SutherlandHodgmanResult } from '../algorithms/sutherlandHodgman';
 import { NumericScrubber } from './NumericScrubber';
@@ -101,7 +102,11 @@ export function ViewportPanel(props: ViewportPanelProps) {
           </div>
         </div>
         <div className="viewport-footer-controls">
-          {onOpenProjection !== undefined && <button className="button projection-button" type="button" aria-label="Open viewport projection in a separate window" title="Open on a separate screen" onClick={onOpenProjection}><ExternalLink size={14} aria-hidden="true" /><span>Project</span></button>}
+          {onOpenProjection !== undefined && <ActionMenu
+            label="More viewport actions"
+            className="viewport-actions-trigger"
+            items={[{ label: 'Open viewport projection in a separate window', onSelect: onOpenProjection }]}
+          />}
           <div className="viewport-controls" aria-label="Viewport dimensions">
             <NumericScrubber label="W" value={width} min={80} max={680} step={1} pixelsPerUnit={4} precision={0} unit="px" onScrubStart={onEditStart} onEditStart={onEditStart} onChange={(nextWidth) => onDimensionsChange({ width: Math.round(nextWidth), height })} />
             <NumericScrubber label="H" value={height} min={60} max={420} step={1} pixelsPerUnit={4} precision={0} unit="px" onScrubStart={onEditStart} onEditStart={onEditStart} onChange={(nextHeight) => onDimensionsChange({ width, height: Math.round(nextHeight) })} />

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDownRight, Check, ChevronRight, LockKeyhole, LockKeyholeOpen, RotateCcw } from 'lucide-react';
+import { ArrowDownRight, ChevronRight, LockKeyhole, LockKeyholeOpen, RotateCcw } from 'lucide-react';
 import type { CohenSutherlandResult } from '../algorithms/cohenSutherland';
 import type { SutherlandHodgmanResult } from '../algorithms/sutherlandHodgman';
 import { NumericScrubber } from './NumericScrubber';
@@ -15,7 +15,6 @@ interface InspectorPanelProps {
   readonly selection: Selection;
   readonly lineResults: ReadonlyMap<string, CohenSutherlandResult>;
   readonly polygonResults: ReadonlyMap<string, SutherlandHodgmanResult>;
-  readonly objective: string;
   readonly onWindowChange: (window: Rect) => void;
   readonly onLineEdit: (id: string, start: Point, end: Point) => void;
   readonly onPolygonVertexEdit: (id: string, index: number, point: Point) => void;
@@ -74,7 +73,7 @@ function CoordinatePair({
 }
 
 export function InspectorPanel({
-  window, lines, polygons, selection, lineResults, polygonResults, objective,
+  window, lines, polygons, selection, lineResults, polygonResults,
   onWindowChange, onLineEdit, onPolygonVertexEdit, onObjectBoundsChange, onSelect, onEditStart, onResetWindow, onCollapse,
 }: InspectorPanelProps) {
   const [windowError, setWindowError] = useState<string | null>(null);
@@ -216,10 +215,6 @@ export function InspectorPanel({
         )}
       </section>
 
-      <details className="objective-note">
-        <summary><span>Scenario objective</span><Check size={13} aria-hidden="true" /></summary>
-        <p>{objective}</p>
-      </details>
     </aside>
   );
 }

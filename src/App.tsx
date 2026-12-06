@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BookOpen, ChevronDown, ChevronLeft, ChevronUp, CircleHelp, Command, Focus, RotateCcw, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronUp, CircleHelp, RotateCcw } from 'lucide-react';
 import { clipLineCohenSutherland } from './algorithms/cohenSutherland';
 import { clipPolygonSutherlandHodgman } from './algorithms/sutherlandHodgman';
 import { AlgorithmPanel } from './components/AlgorithmPanel';
@@ -250,7 +250,7 @@ export default function App() {
         return;
       }
       if (event.ctrlKey || event.metaKey) return;
-      const shortcuts: Record<string, DrawingTool> = { v: 'select', l: 'line', p: 'polygon', w: 'window', i: 'inspect' };
+      const shortcuts: Record<string, DrawingTool> = { v: 'select', l: 'line', p: 'polygon', w: 'window' };
       const shortcut = shortcuts[key];
       if (shortcut !== undefined) setActiveTool(shortcut);
       else if (event.key === 'Escape') {
@@ -299,8 +299,6 @@ export default function App() {
   function handleScenarioChange(id: string) {
     loadScenario(id);
   }
-
-  const algorithmLabel = workspace.selection?.kind === 'polygon' ? 'SUTHERLAND–HODGMAN' : 'COHEN–SUTHERLAND';
 
   function setInspectorWidth(width: number) {
     setPanelLayout((current) => ({ ...current, inspectorWidth: width }));
@@ -414,15 +412,11 @@ export default function App() {
       <header className="app-header">
         <div className="brand-lockup">
           <div className="brand-mark" aria-hidden="true"><span /><span /><span /></div>
-          <div className="brand-name">Clip<span>Lab</span><small>GRAPHICS LABORATORY</small></div>
+          <div className="brand-name">Clip<span>Lab</span></div>
         </div>
-        <div className="header-divider" />
-        <div className="header-title"><h1>2D Clipping & Window–Viewport</h1><span>Interactive computer graphics demonstrator</span></div>
         <div className="header-spacer" />
-        <div className="algorithm-status"><span className="status-indicator" /><div><small>ACTIVE ALGORITHM</small><b>{algorithmLabel}</b></div></div>
         <label className="scenario-select-wrap">
           <span className="sr-only">Demonstration scenario</span>
-          <Sparkles size={14} aria-hidden="true" />
           <select value={scenarioId} onChange={(event) => handleScenarioChange(event.currentTarget.value)} aria-label="Demonstration scenario">
             <optgroup label="Cohen–Sutherland · lines">{SCENARIOS.filter((item) => item.category === 'line').map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>
             <optgroup label="Sutherland–Hodgman · polygons">{SCENARIOS.filter((item) => item.category === 'polygon').map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>
@@ -434,11 +428,6 @@ export default function App() {
       </header>
 
       <main className="main-content">
-        <div className="context-strip">
-          <div className="breadcrumb"><span>CANVAS</span><i>/</i><b>{scenario.title}</b></div>
-          <div className="context-hints"><span><Command size={12} aria-hidden="true" /> V / L / P / W / I</span><span><Focus size={13} aria-hidden="true" /> World coordinates · Y ↑</span></div>
-        </div>
-
         <div className="editor-workarea" ref={editorRef}>
           <div className="editor-layout">
             <Toolbar
@@ -447,6 +436,7 @@ export default function App() {
               hasLineDraft={lineStart !== null}
               canUndo={undoStack.length > 0}
               hasSelection={workspace.selection !== null}
+              hasDrawing={workspace.lines.length > 0 || workspace.polygons.length > 0}
               onToolChange={setActiveTool}
               onFinishPolygon={finishPolygon}
               onCancelDraft={cancelDraft}
@@ -490,7 +480,6 @@ export default function App() {
                     selection={workspace.selection}
                     lineResults={lineResults}
                     polygonResults={polygonResults}
-                    objective={scenario.objective}
                     onWindowChange={(window) => previewWorkspace({ window })}
                     onLineEdit={editLine}
                     onPolygonVertexEdit={editPolygonVertex}
@@ -515,7 +504,6 @@ export default function App() {
                   </button>
                 </div>
                 {!panelLayout.dockCollapsed && <>
-                  <div className="dock-content-title"><h2>{panelLayout.activeDockPanel === 'algorithm' ? 'Algorithm inspector' : 'Viewport output'}</h2><span>{panelLayout.activeDockPanel === 'algorithm' ? 'Calculated from current geometry' : 'Mapped from the current clipping window'}</span></div>
                   <div className="dock-content" style={{ height: panelLayout.dockHeight }}>
                     {activeDockIsFloating
                       ? <div className="dock-floating-notice"><span>This pane is floating.</span><button className="text-button" type="button" onClick={() => bringPanelForward(panelLayout.activeDockPanel)}>Bring to front</button><button className="text-button" type="button" onClick={() => dockPanel(panelLayout.activeDockPanel)}>Dock here</button></div>
@@ -548,14 +536,13 @@ export default function App() {
           </div>
         </div>
 
-        <footer className="app-footer"><span>CLIPLAB <b>1.0</b> · Computer Graphics</span><span><BookOpen size={13} aria-hidden="true" /> Cohen–Sutherland · Sutherland–Hodgman · Viewport mapping</span></footer>
       </main>
 
       {helpOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setHelpOpen(false); }}>
         <section className="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
           <div className="dialog-heading"><div className="brand-mark small" aria-hidden="true"><span /><span /><span /></div><div><span className="eyebrow">FIELD GUIDE</span><h2 id="help-title">Clipping, step by step</h2></div><button type="button" className="icon-button" aria-label="Close guide" onClick={() => setHelpOpen(false)}>×</button></div>
           <div className="dialog-copy">
-          <p><b>Window</b> selects a region of world space. Dashed shapes show original geometry, the blue rectangle marks the clipping window, and colored overlays show each algorithm's computed result.</p>
+            <p><b>Window</b> selects a region of world space. Dashed shapes show original geometry, the blue rectangle marks the clipping window, and colored overlays show each algorithm's computed result.</p>
             <ol>
               <li>Choose a scenario to focus on a known edge case.</li>
               <li>Select an object to inspect its outcodes or polygon boundary passes.</li>
@@ -564,6 +551,11 @@ export default function App() {
               <li>Use the viewport controls to see the selected window mapped into screen space.</li>
             </ol>
             <p>For drawing, choose Line and click twice. Choose Polygon, place at least three vertices, then click <b>Finish polygon</b>. Use the inspector to edit coordinates directly.</p>
+            <p><b>Keyboard:</b> V Select · L Line · P Polygon · W Move window · Delete Remove selected object · Ctrl/Cmd+Z Undo.</p>
+            <section className="guide-scenario">
+              <h3>{scenario.title}</h3>
+              <p>{scenario.objective}</p>
+            </section>
           </div>
           <button className="button button-primary" type="button" onClick={() => setHelpOpen(false)}>Back to workspace</button>
         </section>

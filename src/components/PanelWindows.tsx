@@ -1,8 +1,9 @@
 import { useRef } from 'react';
-import { ArrowDownToLine, GripVertical, Maximize2 } from 'lucide-react';
+import { ArrowDownToLine, GripVertical } from 'lucide-react';
 import type { KeyboardEvent, PointerEvent, ReactNode, RefObject } from 'react';
 import type { DockPanelId, ResizeDirection } from '../types/ui';
 import type { FloatingPaneBounds } from '../ui/panelLayout';
+import { ActionMenu } from './ActionMenu';
 
 interface PanelSplitterProps {
   readonly orientation: 'vertical' | 'horizontal';
@@ -138,7 +139,11 @@ export function DockTab({ panel, title, active, floating, container, dockBarRef,
         <span className={`dock-tab-dot ${panel}`} aria-hidden="true" />{title}
         {floating && <span className="dock-tab-state">FLOATING</span>}
       </button>
-      {!floating && <button type="button" className="dock-tab-detach" aria-label={`Detach ${title}`} title={`Detach ${title}`} onClick={() => onDetach(panel)}><Maximize2 size={13} aria-hidden="true" /></button>}
+      {!floating && <ActionMenu
+        label={`More ${title} actions`}
+        className="dock-tab-actions-trigger"
+        items={[{ label: `Detach ${title}`, onSelect: () => onDetach(panel) }]}
+      />}
     </div>
   );
 }

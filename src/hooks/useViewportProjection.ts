@@ -62,7 +62,7 @@ export function useViewportProjection(): ViewportProjection {
       const projectionStyles = projectionDocument.createElement('style');
       projectionStyles.textContent = `
         html, body, #root { width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; overflow: hidden; }
-        body { background: #1e1e20; }
+        body { background: var(--bg); }
       `;
       projectionDocument.head.append(projectionStyles);
 

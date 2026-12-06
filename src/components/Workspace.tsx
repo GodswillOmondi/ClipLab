@@ -180,10 +180,8 @@ export function Workspace(props: WorkspaceProps) {
     <section className={`workspace-card ${activeTool === 'window' ? 'window-tool-active' : ''}`} aria-label="Drawing workspace">
       <div className="workspace-topline">
         <div className="workspace-title">
-          <span className="eyebrow">WORLD COORDINATES</span>
-          <h2>Clipping workspace</h2>
+          <h1>Clipping workspace</h1>
         </div>
-        <span className="axis-note"><span className="axis-chip">Y ↑</span> X → &nbsp;·&nbsp; inclusive boundaries</span>
       </div>
 
       <div className="canvas-wrap">
