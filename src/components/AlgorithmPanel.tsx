@@ -34,10 +34,10 @@ const tabs: readonly { id: AlgorithmTab; label: string }[] = [
 
 function codeBits(code: number) {
   return [
-    { label: 'LEFT', value: RegionCode.LEFT },
-    { label: 'RIGHT', value: RegionCode.RIGHT },
-    { label: 'BOTTOM', value: RegionCode.BOTTOM },
-    { label: 'TOP', value: RegionCode.TOP },
+    { label: 'Left', value: RegionCode.LEFT },
+    { label: 'Right', value: RegionCode.RIGHT },
+    { label: 'Bottom', value: RegionCode.BOTTOM },
+    { label: 'Top', value: RegionCode.TOP },
   ].filter((bit) => (code & bit.value) !== 0).map((bit) => bit.label);
 }
 
@@ -61,16 +61,16 @@ function TraceControls({
       <div className="step-counter"><b>{Math.min(index + 1, count)}</b><span>of {count || 1}</span></div>
       <div className="trace-control-buttons">
         <button className="icon-button trace-button" type="button" aria-label="Previous step" title="Previous step" disabled={index <= 0 || count === 0} onClick={() => onChange(Math.max(0, index - 1))}>
-          <ArrowLeft size={15} aria-hidden="true" />
+          <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
         {isPlaying
-          ? <button className="icon-button trace-button" type="button" aria-label="Pause steps" title="Pause" onClick={onPause}><Pause size={15} aria-hidden="true" /></button>
-          : <button className="icon-button trace-button play-button" type="button" aria-label="Play steps" title="Play" disabled={count === 0 || index >= count - 1} onClick={onPlay}><Play size={15} aria-hidden="true" /></button>}
+          ? <button className="icon-button trace-button" type="button" aria-label="Pause steps" title="Pause" onClick={onPause}><Pause size={16} strokeWidth={1.5} aria-hidden="true" /></button>
+          : <button className="icon-button trace-button play-button" type="button" aria-label="Play steps" title="Play" disabled={count === 0 || index >= count - 1} onClick={onPlay}><Play size={16} strokeWidth={1.5} aria-hidden="true" /></button>}
         <button className="icon-button trace-button" type="button" aria-label="Next step" title="Next step" disabled={index >= count - 1} onClick={() => onChange(Math.min(count - 1, index + 1))}>
-          <ArrowRight size={15} aria-hidden="true" />
+          <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
         <button className="icon-button trace-button" type="button" aria-label="Reset steps" title="Reset steps" disabled={count === 0 || index === 0} onClick={() => onChange(0)}>
-          <RotateCcw size={14} aria-hidden="true" />
+          <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -83,14 +83,14 @@ function RegionCodeCard({ label, code }: { readonly label: string; readonly code
     <div className="region-code-card">
       <span>{label}</span>
       <code>{formatRegionCode(code)}</code>
-      <small>{bits.length === 0 ? 'INSIDE' : bits.join(' · ')}</small>
+      <small>{bits.length === 0 ? 'Inside' : bits.join(' · ')}</small>
     </div>
   );
 }
 
 function LineTrace({ step, count }: { readonly step: CohenSutherlandStep | undefined; readonly count: number }) {
   if (step === undefined) return <div className="empty-trace">Select a line to build its Cohen–Sutherland trace.</div>;
-  const decision = step.decision === 'accept' ? 'ACCEPTED' : step.decision === 'reject' ? 'REJECTED' : 'CLIP STEP';
+  const decision = step.decision === 'accept' ? 'Accepted' : step.decision === 'reject' ? 'Rejected' : 'Clip step';
   return (
     <div className="line-trace-content">
       <div className={`decision-banner ${step.decision}`}>
@@ -100,8 +100,8 @@ function LineTrace({ step, count }: { readonly step: CohenSutherlandStep | undef
       </div>
 
       <div className="endpoint-summary">
-        <div><span className="endpoint-symbol">P₁</span><code>{fmt(step.start)}</code><RegionCodeCard label="OUTCODE" code={step.startCode} /></div>
-        <div><span className="endpoint-symbol">P₂</span><code>{fmt(step.end)}</code><RegionCodeCard label="OUTCODE" code={step.endCode} /></div>
+        <div><span className="endpoint-symbol">P₁</span><code>{fmt(step.start)}</code><RegionCodeCard label="Outcode" code={step.startCode} /></div>
+        <div><span className="endpoint-symbol">P₂</span><code>{fmt(step.end)}</code><RegionCodeCard label="Outcode" code={step.endCode} /></div>
       </div>
 
       <div className="bitwise-row">
@@ -112,7 +112,7 @@ function LineTrace({ step, count }: { readonly step: CohenSutherlandStep | undef
       {step.decision === 'clip' && step.calculation !== undefined
         && step.updatedPoint !== undefined && step.updatedCode !== undefined && (
         <div className="calculation-block">
-          <div className="calculation-heading"><span>INTERSECTION</span><b>{step.endpoint === 'start' ? 'Replace P₁' : 'Replace P₂'} at {step.boundary?.toUpperCase()}</b></div>
+          <div className="calculation-heading"><span>Intersection</span><b>{step.endpoint === 'start' ? 'Replace P₁' : 'Replace P₂'} at {step.boundary?.replace(/^./, (character) => character.toUpperCase())}</b></div>
           <div className="formula-line"><code>{step.calculation.formula}</code></div>
           <div className="substitution-line"><span>Substitute current endpoints</span><code>{step.calculation.substitution}</code></div>
           <div className="updated-point"><span>Updated point</span><code>{fmt(step.updatedPoint)}</code><span className="updated-code">new outcode <b>{formatRegionCode(step.updatedCode)}</b></span></div>
@@ -177,18 +177,18 @@ function PolygonTrace({ step, index, count, window }: { readonly step: PolygonBo
   return (
     <div className="polygon-trace-content">
       <div className="polygon-boundary-heading">
-        <div><span className="eyebrow">BOUNDARY {index + 1} OF {count}</span><h3>Clip against {step.boundary}</h3></div>
+        <div><span className="eyebrow">Boundary {index + 1} of {count}</span><h3>Clip against {step.boundary}</h3></div>
         <span className="boundary-axis">{step.boundary === 'left' || step.boundary === 'right' ? `x = ${step.boundary === 'left' ? window.xmin : window.xmax}` : `y = ${step.boundary === 'bottom' ? window.ymin : window.ymax}`}</span>
       </div>
       <div className="polygon-visual-row">
         <PolygonStepGraphic step={step} window={window} />
         <div className="polygon-list-states">
-          <div><span>INPUT · {inputLabel}</span><code>{step.inputVertices.length === 0 ? '∅' : step.inputVertices.map(fmt).join('  ')}</code></div>
-          <div><span>OUTPUT · {outputLabel}</span><code>{step.outputVertices.length === 0 ? '∅' : step.outputVertices.map(fmt).join('  ')}</code></div>
+          <div><span>Input · {inputLabel}</span><code>{step.inputVertices.length === 0 ? '∅' : step.inputVertices.map(fmt).join('  ')}</code></div>
+          <div><span>Output · {outputLabel}</span><code>{step.outputVertices.length === 0 ? '∅' : step.outputVertices.map(fmt).join('  ')}</code></div>
         </div>
       </div>
       <div className="edge-traversal">
-        <div className="edge-table-header"><span>EDGE TRAVERSAL</span><span>EMITTED</span></div>
+        <div className="edge-table-header"><span>Edge traversal</span><span>Emitted</span></div>
         {step.edges.length === 0 && <p className="empty-inline">No vertices enter this pass.</p>}
         {step.edges.map((edge, edgeIndex) => (
           <div className="edge-row" key={`${step.boundary}-edge-${edgeIndex}`}>
@@ -210,12 +210,12 @@ function ViewportTransformExplanation({
   return (
     <div className="transform-explanation">
       <div className="transform-definitions">
-        <div><span>WINDOW · WORLD SPACE</span><b>[{window.xmin}, {window.xmax}] × [{window.ymin}, {window.ymax}]</b><small>Y increases upward</small></div>
-        <div><span>VIEWPORT · DISPLAY SPACE</span><b>origin ({viewport.vx}, {viewport.vy}) · {viewport.width} × {viewport.height}</b><small>Y increases downward</small></div>
+        <div><span>Window · world space</span><b>[{window.xmin}, {window.xmax}] × [{window.ymin}, {window.ymax}]</b><small>Y increases upward</small></div>
+        <div><span>Viewport · display space</span><b>origin ({viewport.vx}, {viewport.vy}) · {viewport.width} × {viewport.height}</b><small>Y increases downward</small></div>
       </div>
       <div className="transform-scale-cards"><div><span>Horizontal scale</span><code>sₓ = {viewport.width} / ({window.xmax} − {window.xmin}) = {transform.sx.toFixed(4)}</code></div><div><span>Vertical scale</span><code>sᵧ = {viewport.height} / ({window.ymax} − {window.ymin}) = {transform.sy.toFixed(4)}</code></div></div>
       <div className="mapping-equations"><code>xᵥ = vx + (xw − xmin) × sₓ</code><code>yᵥ = vy + (ymax − yw) × sᵧ</code></div>
-      {points.length > 0 && <div className="mapping-table"><div><span>WORLD (x, y)</span><span>SUBSTITUTION → VIEWPORT</span></div>{points.slice(0, 5).map((point, index) => {
+      {points.length > 0 && <div className="mapping-table"><div><span>World (x, y)</span><span>Substitution → viewport</span></div>{points.slice(0, 5).map((point, index) => {
         const mapped = transform.mapPoint(point);
         return <div key={`${point.x}-${point.y}-${index}`}><code>{fmt(point)}</code><code>xᵥ = {viewport.vx} + ({point.x} − {window.xmin}) × {transform.sx.toFixed(3)} = {mapped.x.toFixed(3)}<br />yᵥ = {viewport.vy} + ({window.ymax} − {point.y}) × {transform.sy.toFixed(3)} = {mapped.y.toFixed(3)}</code></div>;
       })}</div>}
@@ -282,7 +282,7 @@ export function AlgorithmPanel(props: AlgorithmPanelProps) {
   return (
     <section className="algorithm-card" aria-label="Mathematical algorithm inspector">
       {!props.embedded && <div className="panel-heading-row algorithm-heading">
-        <div><span className="eyebrow">LIVE EXECUTION TRACE</span><h2>Algorithm inspector</h2></div>
+        <div><span className="eyebrow">Live execution trace</span><h2>Algorithm inspector</h2></div>
         <span className="trace-source">Calculated from current geometry</span>
       </div>}
       <div className="algorithm-tabs" role="tablist" aria-label="Algorithm views">
@@ -297,7 +297,7 @@ export function AlgorithmPanel(props: AlgorithmPanelProps) {
             <TraceControls index={lineStepIndex} count={lineResult?.trace.length ?? 0} onChange={onLineStepChange} isPlaying={isPlaying} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} label="Line clipping" />
           </div>
           <LineTrace step={currentLineStep} count={lineResult?.trace.length ?? 0} />
-          <div className="region-key"><span><i className="bit-left" />0001 LEFT</span><span><i className="bit-right" />0010 RIGHT</span><span><i className="bit-bottom" />0100 BOTTOM</span><span><i className="bit-top" />1000 TOP</span></div>
+          <div className="region-key"><span><i className="bit-left" />0001 Left</span><span><i className="bit-right" />0010 Right</span><span><i className="bit-bottom" />0100 Bottom</span><span><i className="bit-top" />1000 Top</span></div>
         </>}
         {activeTab === 'polygon' && <>
           <div className="trace-top-row">

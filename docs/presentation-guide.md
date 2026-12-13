@@ -35,6 +35,8 @@ If both outcodes are zero, both endpoints lie inside the rectangle and the segme
 
 LEFT is `0001`, RIGHT is `0010`, BOTTOM is `0100`, and TOP is `1000`. A point can have two bits set, such as LEFT and TOP. A point on an edge has no bit for that edge because boundaries are inclusive.
 
+![](image.png)
+
 ### Why do the two algorithms have different trace structures?
 
 Cohen–Sutherland repeatedly updates one line endpoint and recomputes its outcode. Sutherland–Hodgman walks every polygon edge against each clipping boundary, using four inside/outside cases to build a new vertex list.

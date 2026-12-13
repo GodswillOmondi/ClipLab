@@ -65,7 +65,7 @@ export function PanelSplitter({ orientation, value, min, max, defaultValue, labe
       onKeyDown={keyDown}
       onDoubleClick={() => onChange(Math.min(max, Math.max(min, defaultValue)))}
     >
-      <span aria-hidden="true"><GripVertical size={13} /></span>
+      <span aria-hidden="true"><GripVertical size={16} strokeWidth={1.5} /></span>
     </div>
   );
 }
@@ -137,7 +137,7 @@ export function DockTab({ panel, title, active, floating, container, dockBarRef,
         onPointerCancel={pointerUp}
       >
         <span className={`dock-tab-dot ${panel}`} aria-hidden="true" />{title}
-        {floating && <span className="dock-tab-state">FLOATING</span>}
+        {floating && <span className="dock-tab-state">Floating</span>}
       </button>
       {!floating && <ActionMenu
         label={`More ${title} actions`}
@@ -275,7 +275,7 @@ export function FloatingPanel({ panel, title, bounds, layerSize, onBoundsChange,
         <strong>{title}</strong>
         <span className="floating-panel-spacer" />
         <button type="button" className="floating-panel-dock" aria-label={`Dock ${title}`} title="Dock back" onPointerDown={(event) => event.stopPropagation()} onClick={() => onDock(panel)}>
-          <ArrowDownToLine size={14} aria-hidden="true" /><span>Dock</span>
+          <ArrowDownToLine size={16} strokeWidth={1.5} aria-hidden="true" /><span>Dock</span>
         </button>
       </div>
       <div className="floating-panel-content">{children}</div>

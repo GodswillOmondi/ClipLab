@@ -300,7 +300,7 @@ export function Workspace(props: WorkspaceProps) {
             onPointerDown={activeTool === 'window' ? (event) => startWindowGesture(event, 'move') : undefined}
             aria-label="Clipping window"
           />
-          <text x={windowTopLeft.x + 9} y={windowTopLeft.y + 17} className="window-label">CLIPPING WINDOW</text>
+          <text x={windowTopLeft.x + 9} y={windowTopLeft.y + 17} className="window-label">Clipping window</text>
           {activeTool === 'window' && handles.map(({ handle, point }) => {
             const screen = worldToCanvas(point);
             return (
@@ -332,7 +332,7 @@ export function Workspace(props: WorkspaceProps) {
           </>}
           {cursorPoint !== null && activeTool !== 'select' && (
             <g className="cursor-crosshair" aria-hidden="true">
-              <Crosshair x={worldToCanvas(cursorPoint).x - 7} y={worldToCanvas(cursorPoint).y - 7} size={14} />
+              <Crosshair x={worldToCanvas(cursorPoint).x - 8} y={worldToCanvas(cursorPoint).y - 8} size={16} />
             </g>
           )}
         </svg>
@@ -344,7 +344,7 @@ export function Workspace(props: WorkspaceProps) {
           <span><i className="legend-point" /> Intersection</span>
         </div>
         <div className="coordinate-readout" aria-live="polite">
-          <Crosshair size={13} aria-hidden="true" />
+          <Crosshair size={16} strokeWidth={1.5} aria-hidden="true" />
           {cursorPoint === null ? <span>Move over canvas for coordinates</span> : <code>x {cursorPoint.x.toFixed(2)} &nbsp; y {cursorPoint.y.toFixed(2)}</code>}
         </div>
       </div>
